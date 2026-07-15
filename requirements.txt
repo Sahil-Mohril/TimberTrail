@@ -1,0 +1,11 @@
+# Core pipeline
+pyspark>=3.4.0
+
+# Dashboard
+streamlit>=1.32.0
+plotly>=5.18.0
+pandas>=2.0.0
+pyarrow>=14.0.0    # Parquet read/write backend
+
+# Optional: faster Parquet I/O
+fastparquet>=2023.10.0
