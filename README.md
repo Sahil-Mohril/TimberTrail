@@ -150,38 +150,7 @@ logic that genuinely cannot be expressed in Spark SQL.
 
 ---
 
-## Connecting a BI Tool to Parquet
 
-### Apache Superset
-```python
-# In Superset's DB connection:
-# Engine: DuckDB  (reads Parquet natively)
-# Connection string:
-duckdb:///output/parsed_logs
-
-# Then query:
-SELECT * FROM read_parquet('output/parsed_logs/**/*.parquet')
-WHERE year = '2024' AND month = '01'
-```
-
-### Grafana (via Parquet datasource plugin)
-Install the *marcusolsson-parquet-datasource* plugin and point it at the
-`output/parsed_logs/` directory.
-
-### Tableau
-Use the "Other Files" connector → select any `.parquet` file in the partition
-tree. Tableau auto-discovers the schema.
-
-### DuckDB (ad-hoc SQL)
-```sql
--- DuckDB reads the entire partitioned tree in milliseconds
-SELECT status_code, COUNT(*) AS hits
-FROM   read_parquet('output/parsed_logs/**/*.parquet', hive_partitioning=true)
-WHERE  year = '2024' AND is_error = true
-GROUP  BY 1 ORDER BY 2 DESC;
-```
-
----
 
 ## Scaling to Production
 
